@@ -6,14 +6,12 @@ const playerNavItems = [
   { href: '/player/dashboard', label: 'ホーム', icon: '🏠' },
   { href: '/player/daily', label: '記録', icon: '✏️' },
   { href: '/player/mandala', label: '目標', icon: '🎯' },
-  { href: '/player/stats', label: 'スタッツ', icon: '🏀' },
   { href: '/player/karte', label: 'カルテ', icon: '📋' },
   { href: '/player/timeline', label: '共有', icon: '💬' },
 ]
 
 const staffNavItems = [
   { href: '/coach/dashboard', label: 'チーム', icon: '📊' },
-  { href: '/coach/stats', label: 'スタッツ', icon: '🏀' },
   { href: '/coach/tournament', label: '大会設定', icon: '🏆' },
   { href: '/coach/users', label: 'ユーザー管理', icon: '👥' },
 ]
@@ -23,7 +21,7 @@ export default function BottomNav({ role }: { role: 'player' | 'staff' }) {
   const pathname = usePathname()
   const items = role === 'staff' ? staffNavItems : playerNavItems
 
-  // 選手は6ボタン・スタッフは4ボタンなので、選手の場合はアイコン・テキストを少し小さくする
+  // 選手は5ボタンなので、スタッフ（3ボタン）より少し小さめにする
   const isPlayer = role === 'player'
 
   return (
@@ -39,7 +37,7 @@ export default function BottomNav({ role }: { role: 'player' | 'staff' }) {
                 isActive ? 'text-brand-main' : 'text-gray-400 hover:text-gray-600'
               }`}
             >
-              {/* 選手（6ボタン）は少し小さめ、スタッフ（4ボタン）は通常サイズ */}
+              {/* 選手（5ボタン）は少し小さめ、スタッフ（3ボタン）は通常サイズ */}
               <span className={isPlayer ? 'text-lg' : 'text-xl'}>{item.icon}</span>
               <span className={`mt-0.5 font-medium truncate w-full text-center ${isPlayer ? 'text-[10px]' : 'text-xs'}`}>
                 {item.label}
