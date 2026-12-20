@@ -430,9 +430,6 @@ export default function CoachDashboard() {
     if (activeTab === 'mindset') {
       loadMindsetData()
     }
-    if (activeTab === 'evaluation') {
-      loadEvaluationData()
-    }
   }, [activeTab, loadMindsetData])
 
   // ---- 10ヶ条評価タブのデータ取得 ----
@@ -1004,7 +1001,7 @@ export default function CoachDashboard() {
             { key: 'karte',      label: 'カルテ',         icon: '📋' },
             { key: 'rpe',        label: 'Session RPE',    icon: '🏋️' },
             { key: 'mindset',    label: 'メタ認知',       icon: '🧠' },
-            { key: 'evaluation', label: '10ヶ条評価',     icon: '📊' },
+            // 「10ヶ条評価」タブはアーカイブ済みのため非表示（データ・処理は残している）
           ] as const).map(tab => (
             <button
               key={tab.key}
